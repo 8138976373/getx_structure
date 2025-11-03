@@ -1,7 +1,10 @@
 import 'package:get/get.dart';
 
 import '../../features/auth/views/login_screen.dart';
+import '../bindings/binding_helper.dart';
+import '../bindings/mobile_binding.dart';
 import '../bindings/state_binding.dart';
+import '../bindings/web_binding.dart';
 part 'app_routes.dart';
 
 class AppPages {
@@ -43,6 +46,7 @@ class AppPages {
       // page: () => const LoginTestPassword(),
       page: () => const LoginScreen(),
       binding: GeneralBinding(),
+      // binding: kIsWeb ? WebBinding() : MobileBinding(),
       children: [
         // GetPage(
         //   name: _Paths.FORGET_PASSWORD,
@@ -83,11 +87,11 @@ class AppPages {
         ////////////////////////  MOBILE SCREENS ///////////////////////////////
       ],
     ),
-    // GetPage(
-    //   name: _Paths.REGISTER,
-    //   page: () => RegisterScreen(),
-    //   binding: GeneralBinding(),
-    // ),
+    GetPage(
+      name: _Paths.REGISTER,
+      page: () => LoginScreen(),
+      binding: getPlatformBinding(AuthWebBinding(), AuthMobileBinding()),
+    ),
     // 00 COMMON
     // GetPage(
     //   name: _Paths.INITIAL_LOADING_SCREEN,
